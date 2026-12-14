@@ -1023,6 +1023,17 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   ])
   Set<String>? requestedWithHeaderOriginAllowList;
 
+  ///Enable Payment Request API in order to use Google Pay inside the WebView.
+  @SupportedPlatforms(platforms: [
+    AndroidPlatform(
+        apiName: "WebSettingsCompat.setPaymentRequestEnabled",
+        apiUrl:
+            "https://developer.android.com/reference/androidx/webkit/WebSettingsCompat#setPaymentRequestEnabled(android.webkit.WebSettings,boolean)",
+        note:
+            "available on Android only if [WebViewFeature.PAYMENT_REQUEST] feature is supported.")
+  ])
+  bool paymentRequestEnabled;
+
   ///Set to `true` to disable the bouncing of the WebView when the scrolling has reached an edge of the content. The default value is `false`.
   @SupportedPlatforms(platforms: [IOSPlatform()])
   bool? disallowOverScroll;
@@ -1747,6 +1758,7 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     this.enterpriseAuthenticationAppLinkPolicyEnabled = true,
     this.defaultVideoPoster,
     this.requestedWithHeaderOriginAllowList,
+    this.paymentRequestEnabled = false,
     this.disallowOverScroll = false,
     this.enableViewportScale = false,
     this.suppressesIncrementalRendering = false,
